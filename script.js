@@ -78,31 +78,60 @@ function grNext() {
 }
 
 // --- GAME 3: SENTENCE BUILDER ---
-const sbData = [ { words: ["The", "horse", "is", "big."], ans: "The horse is big." } ];
+const sbData = [ 
+    { words: ["The", "horse", "is", "big."], ans: "The horse is big." },
+    { words: ["What", "colours", "are", "the", "hamsters?"], ans: "What colours are the hamsters?" }
+];
 let sbIndex = 0, currentSbBuild = [];
+
 function sbNext() {
-    if(sbIndex >= sbData.length) { document.getElementById('built-sentence').innerHTML = "🎉 Done!"; document.getElementById('sb-options').innerHTML=""; return; }
-    sbClear(); let q = sbData[sbIndex]; let shuffled = [...q.words].sort(()=>Math.random()-0.5);
-    let opts = document.getElementById('sb-options'); opts.innerHTML = "";
+    if(sbIndex >= sbData.length) { 
+        document.getElementById('built-sentence').innerHTML = "🎉 Done!"; 
+        document.getElementById('sb-options').innerHTML = ""; 
+        document.getElementById('sb-clear').style.display = "none";
+        document.getElementById('sb-next').style.display = "none";
+        return; 
+    }
+    sbRender(); 
+}
+
+function sbRender() {
+    currentSbBuild = []; 
+    document.getElementById('built-sentence').innerHTML = ""; 
+    document.getElementById('sb-feedback').innerText = ""; 
+    document.getElementById('sb-next').style.display = "none";
+    
+    let q = sbData[sbIndex]; 
+    let shuffled = [...q.words].sort(()=>Math.random()-0.5);
+    let opts = document.getElementById('sb-options'); 
+    opts.innerHTML = "";
+    
     shuffled.forEach(w => {
         let btn = document.createElement('div'); btn.className = 'word-tile'; btn.innerText = w;
         btn.onclick = () => {
             currentSbBuild.push(w); btn.style.display = "none";
             document.getElementById('built-sentence').innerHTML = currentSbBuild.map(word => `<div class="word-tile">${word}</div>`).join('');
+            
             if(currentSbBuild.length === q.words.length) {
                 if(currentSbBuild.join(" ") === q.ans) {
-                    document.getElementById('sb-feedback').innerText = "⭐ Great Job!"; document.getElementById('sb-feedback').className="correct";
-                    document.getElementById('sb-next').style.display = "block"; sbIndex++;
-                } else { document.getElementById('sb-feedback').innerText = "Oops! Try again."; document.getElementById('sb-feedback').className="incorrect"; }
+                    document.getElementById('sb-feedback').innerText = "⭐ Great Job!"; 
+                    document.getElementById('sb-feedback').className="correct";
+                    document.getElementById('sb-next').style.display = "block"; 
+                    sbIndex++;
+                } else { 
+                    document.getElementById('sb-feedback').innerText = "Oops! Click 'Clear' to try again."; 
+                    document.getElementById('sb-feedback').className="incorrect"; 
+                }
             }
         };
         opts.appendChild(btn);
     });
 }
+
 function sbClear() {
-    currentSbBuild = []; document.getElementById('built-sentence').innerHTML = ""; 
-    document.getElementById('sb-feedback').innerText = ""; document.getElementById('sb-next').style.display = "none";
-    if(sbIndex < sbData.length) sbNext(); // reload buttons
+    if(sbIndex < sbData.length) {
+        sbRender(); // Reloads the current sentence without skipping ahead
+    }
 }
 
 // --- GAME 4: POINTING GAME ---
