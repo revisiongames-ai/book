@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 1 English Games Hub!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="page-menu" class="container">
+        <h1>Grade 1 English Hub! 🌟</h1>
+        <p class="instructions">Choose a game to practice your English!</p>
+        <div class="menu-grid">
+            <div class="menu-card" onclick="openGame('game-spelling')"><div class="menu-icon">🔢</div><div class="menu-title">1. Plurals & Counting</div></div>
+            <div class="menu-card" onclick="openGame('game-grammar')"><div class="menu-icon">🦸‍♂️</div><div class="menu-title">2. Grammar Hero</div></div>
+            <div class="menu-card" onclick="openGame('game-sentence')"><div class="menu-icon">🧩</div><div class="menu-title">3. Sentence Builder</div></div>
+            <div class="menu-card" onclick="openGame('game-pointing')"><div class="menu-icon">👈</div><div class="menu-title">4. Pointing Game</div></div>
+            <div class="menu-card" onclick="openGame('game-colour')"><div class="menu-icon">🎨</div><div class="menu-title">5. Colour Match</div></div>
+            <div class="menu-card" onclick="openGame('game-book')"><div class="menu-icon">📖</div><div class="menu-title">6. Book Explorer</div></div>
+        </div>
+    </div>
+
+    <div id="page-game-spelling" class="container hidden">
+        <button class="home-btn" onclick="goHome()">🏠 Menu</button>
+        <h2>Counting & Plurals 🔢</h2>
+        <div class="visual-area" id="sp-visual"></div>
+        <div class="sentence-box">I have <span id="sp-blank1" class="blank">___</span> <span id="sp-blank2" class="blank">___</span>.</div>
+        <div class="options-container" id="sp-options"></div>
+        <div id="sp-feedback" class="feedback"></div>
+        <button id="sp-next" class="next-btn" onclick="spNext()">Next ➔</button>
+    </div>
+
+    <div id="page-game-grammar" class="container hidden">
+        <button class="home-btn" onclick="goHome()">🏠 Menu</button>
+        <h2>Grammar Hero 🦸‍♂️</h2>
+        <div class="instructions">Choose: am / is / are / has / have</div>
+        <div class="sentence-box" id="gr-sentence"></div>
+        <div class="options-container" id="gr-options"></div>
+        <div id="gr-feedback" class="feedback"></div>
+        <button id="gr-next" class="next-btn" onclick="grNext()">Next ➔</button>
+    </div>
+
+    <div id="page-game-sentence" class="container hidden">
+        <button class="home-btn" onclick="goHome()">🏠 Menu</button>
+        <h2>Sentence Builder 🧩</h2>
+        <div class="instructions">Tap the words in the correct order!</div>
+        <div id="built-sentence" class="built-sentence-box"></div>
+        <div class="options-container" id="sb-options"></div>
+        <div id="sb-feedback" class="feedback"></div>
+        <button id="sb-clear" class="option-btn" style="background:#ef5350;" onclick="sbClear()">Clear</button>
+        <button id="sb-next" class="next-btn" onclick="sbNext()">Next ➔</button>
+    </div>
+
+    <div id="page-game-pointing" class="container hidden">
+        <button class="home-btn" onclick="goHome()">🏠 Menu</button>
+        <h2>This / That / These / Those 👈</h2>
+        <div class="visual-area" id="pt-visual"></div>
+        <div class="sentence-box">I like <span id="pt-blank" class="blank">___</span> <span id="pt-word"></span>.</div>
+        <div class="options-container" id="pt-options">
+            <button class="option-btn" onclick="ptCheck('this')">this</button>
+            <button class="option-btn" onclick="ptCheck('that')">that</button>
+            <button class="option-btn" onclick="ptCheck('these')">these</button>
+            <button class="option-btn" onclick="ptCheck('those')">those</button>
+        </div>
+        <div id="pt-feedback" class="feedback"></div>
+        <button id="pt-next" class="next-btn" onclick="ptNext()">Next ➔</button>
+    </div>
+
+    <div id="page-game-colour" class="container hidden">
+        <button class="home-btn" onclick="goHome()">🏠 Menu</button>
+        <h2>It is / They are! 🎨</h2>
+        <div class="visual-area" id="cl-visual"></div>
+        <div class="sentence-box">I have <span id="cl-item"></span>.<br><span id="cl-blank" class="blank">_______</span> <span id="cl-color" style="color:#0277bd;"></span>.</div>
+        <div class="options-container" id="cl-options">
+            <button class="option-btn" onclick="clCheck('It is')">It is</button>
+            <button class="option-btn" onclick="clCheck('They are')">They are</button>
+        </div>
+        <div id="cl-feedback" class="feedback"></div>
+        <button id="cl-next" class="next-btn" onclick="clNext()">Next ➔</button>
+    </div>
+
+    <div id="page-game-book" class="container hidden">
+        <button class="home-btn" onclick="goHome()">🏠 Menu</button>
+        <h2>Book Explorer 📖</h2>
+        <div class="book-cover" id="bk-cover">
+            <div class="book-title" id="bk-title">Title</div>
+            <div class="book-art" id="bk-art">🎨</div>
+            <div class="book-credits">Written by <b id="bk-author">Author</b><br>Illustrated by <b id="bk-illustrator">Ill.</b></div>
+        </div>
+        <div class="sentence-box" id="bk-question" style="font-size:24px;"></div>
+        <div class="options-container" id="bk-options"></div>
+        <div id="bk-feedback" class="feedback"></div>
+        <button id="bk-next" class="next-btn" onclick="bkNext()">Next ➔</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
